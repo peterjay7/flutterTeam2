@@ -1,25 +1,25 @@
 # ToDo 앱 개발 작업 목록
 
 ## 1. 프로젝트 설정
-- [ ] Flutter 웹 프로젝트 초기 설정
-- [ ] 기본 폴더 구조 설정 (예: `lib/models`, `lib/views`, `lib/controllers`)
+- [x] Flutter 웹 프로젝트 초기 설정
+- [x] 기본 폴더 구조 설정 (예: `lib/models`, `lib/views`, `lib/controllers`)
 
 ## 2. 데이터 모델 정의
-- [ ] `TodoItem` 모델 클래스 생성
-    - [ ] `id` (고유 식별자)
-    - [ ] `title` (제목)
-    - [ ] `date` (날짜)
-    - [ ] `notice` (공지사항)
-    - [ ] `score` (악보)
-    - [ ] `soloist` (솔리스트)
-    - [ ] `category` (분류)
-    - [ ] `isCompleted` (완료 여부)
-    - [ ] `subtasks` (서브태스크 목록)
-    - [ ] `createdAt` (생성일시)
-- [ ] `Subtask` 모델 클래스 생성
-    - [ ] `id` (고유 식별자)
-    - [ ] `title` (제목)
-    - [ ] `isCompleted` (완료 여부)
+- [x] `TodoItem` 모델 클래스 생성
+    - [x] `id` (고유 식별자)
+    - [x] `title` (제목)
+    - [x] `date` (날짜)
+    - [x] `notice` (공지사항)
+    - [x] `score` (악보)
+    - [x] `soloist` (솔리스트)
+    - [x] `category` (분류)
+    - [x] `isCompleted` (완료 여부)
+    - [x] `subtasks` (서브태스크 목록)
+    - [x] `createdAt` (생성일시)
+- [x] `Subtask` 모델 클래스 생성
+    - [x] `id` (고유 식별자)
+    - [x] `title` (제목)
+    - [x] `isCompleted` (완료 여부)
 
 ## 3. UI/UX 개발
 - [ ] **메인 화면 (캘린더 뷰)**
