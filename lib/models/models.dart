@@ -1,3 +1,8 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'models.g.dart';
+
+@JsonSerializable()
 class Subtask {
   String id;
   String title;
@@ -8,8 +13,12 @@ class Subtask {
     required this.title,
     this.isCompleted = false,
   });
+
+  factory Subtask.fromJson(Map<String, dynamic> json) => _$SubtaskFromJson(json);
+  Map<String, dynamic> toJson() => _$SubtaskToJson(this);
 }
 
+@JsonSerializable()
 class TodoItem {
   String id;
   String title;
@@ -34,4 +43,7 @@ class TodoItem {
     required this.subtasks,
     required this.createdAt,
   });
+
+  factory TodoItem.fromJson(Map<String, dynamic> json) => _$TodoItemFromJson(json);
+  Map<String, dynamic> toJson() => _$TodoItemToJson(this);
 }

@@ -32,6 +32,20 @@ class _MainViewState extends State<MainView> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('ToDo Calendar'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.upload_file),
+            onPressed: () async {
+              await todoProvider.importTodos();
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.download_file),
+            onPressed: () async {
+              await todoProvider.exportTodos();
+            },
+          ),
+        ],
       ),
       body: Column(
         children: [
