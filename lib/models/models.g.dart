@@ -21,7 +21,7 @@ Map<String, dynamic> _$SubtaskToJson(Subtask instance) => <String, dynamic>{
 TodoItem _$TodoItemFromJson(Map<String, dynamic> json) => TodoItem(
   id: json['id'] as String,
   title: json['title'] as String,
-  date: DateTime.parse(json['date'] as String),
+  date: _dateTimeFromJson(json['date'] as String),
   notice: json['notice'] as String,
   score: json['score'] as String,
   soloist: json['soloist'] as String,
@@ -30,18 +30,18 @@ TodoItem _$TodoItemFromJson(Map<String, dynamic> json) => TodoItem(
   subtasks: (json['subtasks'] as List<dynamic>)
       .map((e) => Subtask.fromJson(e as Map<String, dynamic>))
       .toList(),
-  createdAt: DateTime.parse(json['createdAt'] as String),
+  createdAt: _dateTimeFromJson(json['createdAt'] as String),
 );
 
 Map<String, dynamic> _$TodoItemToJson(TodoItem instance) => <String, dynamic>{
   'id': instance.id,
   'title': instance.title,
-  'date': instance.date.toIso8601String(),
+  'date': _dateTimeToJson(instance.date),
   'notice': instance.notice,
   'score': instance.score,
   'soloist': instance.soloist,
   'category': instance.category,
   'isCompleted': instance.isCompleted,
-  'subtasks': instance.subtasks,
-  'createdAt': instance.createdAt.toIso8601String(),
+  'subtasks': instance.subtasks.map((e) => e.toJson()).toList(),
+  'createdAt': _dateTimeToJson(instance.createdAt),
 };

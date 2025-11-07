@@ -2,7 +2,11 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'models.g.dart';
 
-@JsonSerializable()
+// Helper functions for DateTime serialization
+DateTime _dateTimeFromJson(String json) => DateTime.parse(json);
+String _dateTimeToJson(DateTime dateTime) => dateTime.toIso8601String();
+
+@JsonSerializable(explicitToJson: true)
 class Subtask {
   String id;
   String title;
@@ -18,10 +22,11 @@ class Subtask {
   Map<String, dynamic> toJson() => _$SubtaskToJson(this);
 }
 
-@JsonSerializable()
+@JsonSerializable(explicitToJson: true)
 class TodoItem {
   String id;
   String title;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   DateTime date;
   String notice;
   String score;
@@ -29,6 +34,7 @@ class TodoItem {
   String category;
   bool isCompleted;
   List<Subtask> subtasks;
+  @JsonKey(fromJson: _dateTimeFromJson, toJson: _dateTimeToJson)
   DateTime createdAt;
 
   TodoItem({
@@ -46,4 +52,10 @@ class TodoItem {
 
   factory TodoItem.fromJson(Map<String, dynamic> json) => _$TodoItemFromJson(json);
   Map<String, dynamic> toJson() => _$TodoItemToJson(this);
+
+  static List<Subtask> _subtasksListFromJson(List<dynamic> json) =>
+      json.map((e) => Subtask.fromJson(e as Map<String, dynamic>)).toList();
+
+  static List<Map<String, dynamic>> _subtasksListToJson(List<Subtask> subtasks) =>
+      subtasks.map((e) => e.toJson()).toList();
 }

@@ -40,13 +40,13 @@ class _MainViewState extends State<MainView> {
         title: const Text('ToDo Calendar'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.upload_file),
+            icon: const Icon(Icons.upload),
             onPressed: () async {
               await todoProvider.importTodos();
             },
           ),
           IconButton(
-            icon: const Icon(Icons.download_file),
+            icon: const Icon(Icons.download),
             onPressed: () async {
               await todoProvider.exportTodos();
             },
